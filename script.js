@@ -37,13 +37,22 @@ function checkResult() {
         gameOver = true;
         statusText.textContent = `Player ${current} wins!`;
         win.forEach(i => cells[i].classList.add('win'));
+        addScore(current);
         return true;
     }
 
     if ([...cells].every(cell => cell.textContent)) {
         gameOver = true;
         statusText.textContent = "It's a draw!";
+        addScore('D');
         return true;
     }
     return false;
+}
+
+const score = { X: 0, O: 0, D: 0 };
+
+function addScore(key) {
+    score[key]++;
+    document.getElementById(`score-${key}`).textContent = score[key];
 }
