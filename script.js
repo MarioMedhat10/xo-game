@@ -56,3 +56,11 @@ function addScore(key) {
     score[key]++;
     document.getElementById(`score-${key}`).textContent = score[key];
 }
+
+document.getElementById('reset').addEventListener('click', () => {
+    for (const key in score) {
+        score[key] = 0;
+        document.getElementById(`score-${key}`).textContent = 0;
+    }
+    restart();
+});
