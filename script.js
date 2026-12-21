@@ -38,5 +38,11 @@ function checkResult() {
         statusText.textContent = `Player ${current} wins!`;
         return true;
     }
+
+    if ([...cells].every(cell => cell.textContent)) {
+        gameOver = true;
+        statusText.textContent = "It's a draw!";
+        return true;
+    }
     return false;
 }
