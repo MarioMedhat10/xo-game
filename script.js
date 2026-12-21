@@ -11,3 +11,15 @@ function play(cell) {
 }
 
 cells.forEach(cell => cell.addEventListener('click', () => play(cell)));
+
+function restart() {
+    cells.forEach(cell => {
+        cell.textContent = '';
+        cell.classList.remove('win');
+    });
+    current = 'X';
+    gameOver = false;
+    statusText.textContent = "Player X's turn";
+}
+
+document.getElementById('restart').addEventListener('click', restart);
