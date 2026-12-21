@@ -47,3 +47,8 @@ body {
         grid-auto-rows: 28vw;
     }
 }
+
+.cell.win,
+.cell.win:hover {
+    background: #7ae582;
+}

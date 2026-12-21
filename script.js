@@ -36,6 +36,7 @@ function checkResult() {
     if (win) {
         gameOver = true;
         statusText.textContent = `Player ${current} wins!`;
+        win.forEach(i => cells[i].classList.add('win'));
         return true;
     }
 
