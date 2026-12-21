@@ -25,3 +25,25 @@ body {
     background: #fff;
     color: #14213d;
 }
+
+.cell:hover {
+    background: #ffe8b3;
+    cursor: pointer;
+}
+
+#restart,
+#reset {
+    margin: 4px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #fca311;
+    cursor: pointer;
+}
+
+@media (max-width: 360px) {
+    #board {
+        grid-template-columns: repeat(3, 28vw);
+        grid-auto-rows: 28vw;
+    }
+}
