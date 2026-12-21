@@ -6,6 +6,7 @@ let gameOver = false;
 function play(cell) {
     if (gameOver || cell.textContent) return;
     cell.textContent = current;
+    if (checkResult()) return;
     current = current === 'X' ? 'O' : 'X';
     statusText.textContent = `Player ${current}'s turn`;
 }
@@ -23,3 +24,19 @@ function restart() {
 }
 
 document.getElementById('restart').addEventListener('click', restart);
+
+const lines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+];
+
+function checkResult() {
+    const win = lines.find(line => line.every(i => cells[i].textContent === current));
+    if (win) {
+        gameOver = true;
+        statusText.textContent = `Player ${current} wins!`;
+        return true;
+    }
+    return false;
+}
